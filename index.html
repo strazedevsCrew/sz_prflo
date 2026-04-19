@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Michael</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div
+      class="enter-screen"
+      id="enter-screen"
+      role="button"
+      tabindex="0"
+      aria-label="Click anywhere to enter"
+    >
+      <button class="enter-button" id="enter-button" type="button" aria-label="Click to enter">
+        <span>Click to enter ...</span>
+      </button>
+    </div>
+
+    <div class="video-shell" aria-hidden="true">
+      <div class="video-blur"></div>
+      <video class="video-frame" autoplay muted loop playsinline preload="auto">
+        <source src="./prf_69d31703bdca74.20360112.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="screen-glow" aria-hidden="true"></div>
+
+    <main class="layout is-locked" id="main-layout">
+      <section class="profile-card">
+        <video class="card-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+          <source src="./three particles.mp4" type="video/mp4" />
+        </video>
+        <div class="card-noise" aria-hidden="true"></div>
+        <div class="card-fog" aria-hidden="true"></div>
+
+        <header class="hero">
+          <img
+            class="hero-image"
+            src="./d46fdb8a-b673-491b-9cf1-0e579c278a8a.png"
+            alt=""
+            aria-hidden="true"
+          />
+          <div class="hero-badges">
+            <span class="stack-pill lua">Lua</span>
+            <span class="stack-pill js">JS</span>
+            <span class="stack-pill vue" aria-hidden="true"></span>
+          </div>
+        </header>
+
+        <section class="identity">
+          <div class="avatar-wrap">
+            <img
+              class="avatar-image"
+              src="./e34a83df-ac99-49e5-9e12-4ca723d9bb14.png"
+              alt="Sxmet Avatar"
+            />
+            <span class="status-dot"></span>
+          </div>
+
+          <div class="identity-copy">
+            <h1>Michael</h1>
+            <p class="subtitle">Head Developer</p>
+          </div>
+
+          <img class="identity-badge" src="./HypeSquad Balance.png" alt="HypeSquad Balance" />
+        </section>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <section class="player">
+          <audio id="audio-player" preload="auto" loop>
+            <source src="./DOORS-LIGHT-FUNK-_SLOWED_.mp3" type="audio/mpeg" />
+          </audio>
+
+          <div class="player-head">
+            <span>DOORS LIGHT FUNK</span>
+            <span class="player-time"
+              ><span id="current-time">00:00</span> / <span id="total-time">00:00</span></span
+            >
+          </div>
+
+          <div class="progress">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+
+          <div class="controls">
+            <button class="icon-button" type="button" aria-label="Play" id="play-toggle">
+              <span class="play-icon"></span>
+              <span class="pause-icon" aria-hidden="true">
+                <span></span>
+                <span></span>
+              </span>
+            </button>
+
+            <div class="volume-wrap" aria-hidden="true">
+              <img class="speaker-image quiet-image" src="./keinen-ton.png" alt="" />
+              <div class="volume-bar">
+                <input
+                  id="volume-slider"
+                  class="volume-slider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="18"
+                  aria-label="Lautstärke"
+                />
+                <span class="volume-level" id="volume-level"></span>
+                <span class="volume-thumb" id="volume-thumb"></span>
+              </div>
+              <img class="speaker-image loud-image" src="./laut.png" alt="" />
+            </div>
+          </div>
+        </section>
+
+        <section class="socials">
+          <a href="#" class="social-button github" aria-label="GitHub">
+            <img class="social-icon-image" src="./github.png" alt="GitHub" />
+          </a>
+          <a href="#" class="social-button discord accent" aria-label="Discord">
+            <img class="social-icon-image" src="./discord.png" alt="Discord" />
+          </a>
+        </section>
+
+        <section class="links-grid">
+          <a href="https://discord.gg/627eNGegpe" class="link-tile" target="_blank" rel="noreferrer">
+            <img class="tile-icon-image" src="./hyperlinks.png" alt="" />
+            <span class="tile-label">Straze</span>
+          </a>
+          <a
+            href="https://www.youtube.com/@straze-2026"
+            class="link-tile"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img class="tile-icon-image" src="./hyperlinks.png" alt="" />
+            <span class="tile-label">YouTube</span>
+          </a>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const tabName = "Michael";
+      let tabIndex = 0;
+
+      const updateAnimatedTitle = () => {
+        const animatedName = `${tabName.slice(tabIndex)} ${tabName.slice(0, tabIndex)}`.trim();
+        document.title = animatedName;
+        tabIndex = (tabIndex + 1) % tabName.length;
+      };
+
+      const playButton = document.getElementById("play-toggle");
+      const enterScreen = document.getElementById("enter-screen");
+      const mainLayout = document.getElementById("main-layout");
+      const audioPlayer = document.getElementById("audio-player");
+      const currentTime = document.getElementById("current-time");
+      const totalTime = document.getElementById("total-time");
+      const progressFill = document.getElementById("progress-fill");
+      const volumeSlider = document.getElementById("volume-slider");
+      const volumeLevel = document.getElementById("volume-level");
+      const volumeThumb = document.getElementById("volume-thumb");
+      const formatTime = (seconds) => {
+        if (!Number.isFinite(seconds)) return "00:00";
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      };
+
+      const updateVolumeUI = (value) => {
+        volumeLevel.style.width = `${value}%`;
+        volumeThumb.style.right = `${100 - value}%`;
+      };
+
+      audioPlayer.volume = 0.18;
+      updateVolumeUI(18);
+
+      playButton?.addEventListener("click", () => {
+        if (audioPlayer.paused) {
+          audioPlayer.play();
+        } else {
+          audioPlayer.pause();
+        }
+      });
+
+      volumeSlider?.addEventListener("input", (event) => {
+        const value = Number(event.target.value);
+        audioPlayer.volume = value / 100;
+        updateVolumeUI(value);
+      });
+
+      audioPlayer?.addEventListener("play", () => {
+        playButton?.setAttribute("aria-label", "Pause");
+        playButton?.classList.add("is-playing");
+      });
+
+      audioPlayer?.addEventListener("pause", () => {
+        playButton?.setAttribute("aria-label", "Play");
+        playButton?.classList.remove("is-playing");
+      });
+
+      audioPlayer?.addEventListener("loadedmetadata", () => {
+        totalTime.textContent = formatTime(audioPlayer.duration);
+      });
+
+      audioPlayer?.addEventListener("timeupdate", () => {
+        currentTime.textContent = formatTime(audioPlayer.currentTime);
+        const progress = audioPlayer.duration
+          ? (audioPlayer.currentTime / audioPlayer.duration) * 100
+          : 0;
+        progressFill.style.width = `${progress}%`;
+      });
+
+      const enterSite = () => {
+        enterScreen?.classList.add("is-hidden");
+        mainLayout?.classList.remove("is-locked");
+        mainLayout?.classList.add("is-entered");
+        audioPlayer?.play().catch(() => {});
+      };
+
+      enterScreen?.addEventListener("click", enterSite);
+      enterScreen?.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          enterSite();
+        }
+      });
+
+      document.addEventListener("dragstart", (event) => {
+        if (event.target instanceof HTMLImageElement) {
+          event.preventDefault();
+        }
+      });
+
+      window.addEventListener("load", () => {
+        updateAnimatedTitle();
+        window.setInterval(updateAnimatedTitle, 420);
+      });
+    </script>
+  </body>
+</html>
