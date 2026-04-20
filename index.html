@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Michael</title>
+    <title>Your name</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" type="image/png" href="./fav.png" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -58,17 +59,13 @@
 
         <section class="identity">
           <div class="avatar-wrap">
-            <img
-              class="avatar-image"
-              src="./e34a83df-ac99-49e5-9e12-4ca723d9bb14.png"
-              alt="Sxmet Avatar"
-            />
+            <img class="avatar-image" src="./fav.png" alt="Name" Logo" />
             <span class="status-dot"></span>
           </div>
 
           <div class="identity-copy">
-            <h1>Michael</h1>
-            <p class="subtitle">Head Developer</p>
+            <h1>Name</h1>
+            <p class="subtitle">Rang</p>
           </div>
 
           <img class="identity-badge" src="./HypeSquad Balance.png" alt="HypeSquad Balance" />
@@ -78,11 +75,11 @@
 
         <section class="player">
           <audio id="audio-player" preload="auto" loop>
-            <source src="./DOORS-LIGHT-FUNK-_SLOWED_.mp3" type="audio/mpeg" />
+            <source src="./your-song.mp3" type="audio/mpeg" />
           </audio>
 
           <div class="player-head">
-            <span>DOORS LIGHT FUNK</span>
+            <span>Your Song</span>
             <span class="player-time"
               ><span id="current-time">00:00</span> / <span id="total-time">00:00</span></span
             >
@@ -94,11 +91,8 @@
 
           <div class="controls">
             <button class="icon-button" type="button" aria-label="Play" id="play-toggle">
-              <span class="play-icon"></span>
-              <span class="pause-icon" aria-hidden="true">
-                <span></span>
-                <span></span>
-              </span>
+              <img class="play-icon-image" src="./play-taste.png" alt="" aria-hidden="true" />
+              <img class="pause-icon-image" src="./pause-taste.png" alt="" aria-hidden="true" />
             </button>
 
             <div class="volume-wrap" aria-hidden="true">
@@ -122,10 +116,22 @@
         </section>
 
         <section class="socials">
-          <a href="#" class="social-button github" aria-label="GitHub">
+          <a
+            href="https://github.com/strazedevsCrew"
+            class="social-button github"
+            aria-label="GitHub"
+            target="_blank"
+            rel="noreferrer"
+          >
             <img class="social-icon-image" src="./github.png" alt="GitHub" />
           </a>
-          <a href="#" class="social-button discord accent" aria-label="Discord">
+          <a
+            href="https://discord.gg/hWWSZcaabt"
+            class="social-button discord accent"
+            aria-label="Discord"
+            target="_blank"
+            rel="noreferrer"
+          >
             <img class="social-icon-image" src="./discord.png" alt="Discord" />
           </a>
         </section>
@@ -133,7 +139,7 @@
         <section class="links-grid">
           <a href="https://discord.gg/627eNGegpe" class="link-tile" target="_blank" rel="noreferrer">
             <img class="tile-icon-image" src="./hyperlinks.png" alt="" />
-            <span class="tile-label">Straze</span>
+            <span class="tile-label">Your Discord</span>
           </a>
           <a
             href="https://www.youtube.com/@straze-2026"
@@ -142,14 +148,14 @@
             rel="noreferrer"
           >
             <img class="tile-icon-image" src="./hyperlinks.png" alt="" />
-            <span class="tile-label">YouTube</span>
+            <span class="tile-label">Your YouTube</span>
           </a>
         </section>
       </section>
     </main>
 
     <script>
-      const tabName = "Michael";
+      const tabName = "Name";
       let tabIndex = 0;
 
       const updateAnimatedTitle = () => {
@@ -165,6 +171,7 @@
       const currentTime = document.getElementById("current-time");
       const totalTime = document.getElementById("total-time");
       const progressFill = document.getElementById("progress-fill");
+      const volumeBar = document.querySelector(".volume-bar");
       const volumeSlider = document.getElementById("volume-slider");
       const volumeLevel = document.getElementById("volume-level");
       const volumeThumb = document.getElementById("volume-thumb");
@@ -176,8 +183,21 @@
       };
 
       const updateVolumeUI = (value) => {
-        volumeLevel.style.width = `${value}%`;
-        volumeThumb.style.right = `${100 - value}%`;
+        const clampedValue = Math.min(Math.max(value, 0), 100);
+        const normalized = clampedValue / 100;
+
+        audioPlayer.volume = normalized;
+        volumeSlider.value = String(clampedValue);
+        volumeLevel.style.width = `${clampedValue}%`;
+        volumeThumb.style.left = `${clampedValue}%`;
+      };
+
+      const setVolumeFromClientX = (clientX) => {
+        if (!volumeBar) return;
+
+        const rect = volumeBar.getBoundingClientRect();
+        const ratio = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
+        updateVolumeUI(Math.round(ratio * 100));
       };
 
       audioPlayer.volume = 0.18;
@@ -192,9 +212,24 @@
       });
 
       volumeSlider?.addEventListener("input", (event) => {
-        const value = Number(event.target.value);
-        audioPlayer.volume = value / 100;
-        updateVolumeUI(value);
+        updateVolumeUI(Number(event.target.value));
+      });
+
+      volumeBar?.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        setVolumeFromClientX(event.clientX);
+
+        const handlePointerMove = (moveEvent) => {
+          setVolumeFromClientX(moveEvent.clientX);
+        };
+
+        const handlePointerUp = () => {
+          window.removeEventListener("pointermove", handlePointerMove);
+          window.removeEventListener("pointerup", handlePointerUp);
+        };
+
+        window.addEventListener("pointermove", handlePointerMove);
+        window.addEventListener("pointerup", handlePointerUp);
       });
 
       audioPlayer?.addEventListener("play", () => {
@@ -242,7 +277,7 @@
 
       window.addEventListener("load", () => {
         updateAnimatedTitle();
-        window.setInterval(updateAnimatedTitle, 420);
+        window.setInterval(updateAnimatedTitle, 220);
       });
     </script>
   </body>
